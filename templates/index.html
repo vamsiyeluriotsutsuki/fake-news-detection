@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block title %}Fake News Detector{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="glass-card text-white">
+      <h1 class="text-center mb-4"> Fake News Detector</h1>
+      <form method="POST" action="{{ url_for('predict') }}">
+        <div class="mb-3">
+          <label class="form-label">Paste Your News Article:</label>
+          <textarea class="form-control" name="news" rows="7" placeholder="e.g., Scientists discover alien life..." required></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label"> Choose Model:</label>
+          <select class="form-select" name="model" required>
+            <option value="ml"> ML (Passive Aggressive)</option>
+            <option value="han"> HAN (Deep Learning)</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button class="btn btn-gradient" type="submit">Detect Fake News</button>
+        </div>
+      </form>
+
+      {% if prediction %}
+        <div class="alert alert-custom text-center mt-4">
+          <h4>{{ prediction }}</h4>
+          <p>Confidence: <strong>{{ confidence|round(2) }}</strong></p>
+        </div>
+      {% endif %}
+
+      {% if recent_reports %}
+        <div class="mt-4">
+          <h5 class="text-center mb-3"> Recent Predictions</h5>
+          <ul class="list-group">
+            {% for r in recent_reports %}
+              <li class="list-group-item d-flex justify-content-between align-items-center
+                         {% if r.prediction=='Fake' %}list-group-item-danger{% else %}list-group-item-success{% endif %}">
+                {{ r.message[:50] }}...
+                <span>{{ r.timestamp.strftime('%Y-%m-%d %H:%M') }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

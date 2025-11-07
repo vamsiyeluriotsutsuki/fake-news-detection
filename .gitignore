@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Large model and data files
+*.pkl
+*.keras
+*.csv
+
+# Environment and system files
+.env
+.DS_Store
+instance/
